@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Réveillon 2027 | Une nouvelle année, de nouveaux rêves</title>
+
+  <meta name="description" content="Célébre le passage à 2027 avec un compte à rebours spectaculaire, des feux d'artifice, des messages personnalisés et des cartes de vœux.">
+
+  <meta name="theme-color" content="#070b24">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Réveillon 2027 🎆">
+  <meta property="og:description" content="Prépare-toi à célébrer une nouvelle année ! Rejoins le compte à rebours et crée tes propres vœux.">
+  <meta property="og:locale" content="fr_FR">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Réveillon 2027 🎆">
+  <meta name="twitter:description" content="Une nouvelle année, de nouveaux rêves. Célébrons ensemble !">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-theme="nuit">
+
+  <canvas id="ciel" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- ACCUEIL -->
+    <section id="accueil" class="ecran actif">
+
+      <form id="formulaire" class="carte">
+
+        <p class="surtitre" id="date">31 décembre 2026</p>
+
+        <div class="logo-fete" aria-hidden="true">✦</div>
+
+        <h1>Réveillon <span>2027</span></h1>
+
+        <p class="intro">
+          Une nouvelle année approche.<br>
+          Prépare-toi à vivre un moment inoubliable.
+        </p>
+
+        <label for="nom">Ton nom</label>
+        <input
+          id="nom"
+          type="text"
+          maxlength="20"
+          placeholder="Ex. : Cost"
+          autocomplete="given-name"
+          required
+        >
+
+        <label for="voeu">Ton vœu pour 2027 (facultatif)</label>
+        <input
+          id="voeu"
+          type="text"
+          maxlength="90"
+          placeholder="Ex. : Réaliser des beaux projets"
+        >
+
+        <fieldset>
+          <legend>Choisis ton ambiance</legend>
+
+          <label class="choix">
+            <input type="radio" name="theme" value="nuit" checked>
+            <span>🌌 Nuit</span>
+          </label>
+
+          <label class="choix">
+            <input type="radio" name="theme" value="or">
+            <span>✨ Or</span>
+          </label>
+
+          <label class="choix">
+            <input type="radio" name="theme" value="neon">
+            <span>💜 Néon</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>À minuit, je veux...</legend>
+
+          <label class="choix">
+            <input type="radio" name="effet" value="tout" checked>
+            <span>🎆 Tout</span>
+          </label>
+
+          <label class="choix">
+            <input type="radio" name="effet" value="feux">
+            <span>🚀 Feux</span>
+          </label>
+
+          <label class="choix">
+            <input type="radio" name="effet" value="confettis">
+            <span>🎊 Confettis</span>
+          </label>
+
+          <label class="choix">
+            <input type="radio" name="effet" value="ballons">
+            <span>🎈 Ballons</span>
+          </label>
+        </fieldset>
+
+        <label class="son">
+          <input id="son" type="checkbox" checked>
+          Activer le son
+        </label>
+
+        <button type="submit" class="principal">
+          Entrer dans la fête <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="signature">
+          Une expérience festive créée avec passion.
+        </p>
+
+      </form>
+    </section>
+
+    <!-- COMPTE À REBOURS -->
+    <section id="decompte" class="ecran">
+
+      <p class="nom-geant" data-nom></p>
+
+      <div class="badge-fete">✦ LE GRAND COMPTE À REBOURS ✦</div>
+
+      <h2>Avant 2027</h2>
+
+      <div class="compteur" role="timer" aria-live="off">
+
+        <div>
+          <strong id="jours">00</strong>
+          <small>JOURS</small>
+        </div>
+
+        <div>
+          <strong id="heures">00</strong>
+          <small>HEURES</small>
+        </div>
+
+        <div>
+          <strong id="minutes">00</strong>
+          <small>MINUTES</small>
+        </div>
+
+        <div>
+          <strong id="secondes">00</strong>
+          <small>SECONDES</small>
+        </div>
+
+      </div>
+
+      <p class="phrase" id="phrase"></p>
+
+      <div class="actions">
+
+        <button type="button" data-action="fusee">🚀 Lancer une fusée</button>
+        <button type="button" data-action="propheties">🔮 Prophéties 2027</button>
+        <button type="button" data-action="plein">⛶ Plein écran</button>
+        <button type="button" data-action="modifier">⚙ Modifier</button>
+
+      </div>
+
+      <button type="button" class="verrou" disabled>
+        🔒 Vœux à ton meilleur ami : dès minuit
+      </button>
+
+      <p class="astuce">
+        ✨ Touche le ciel pour déclencher un feu d'artifice.
+      </p>
+
+      <p class="signature">2027 — Une nouvelle histoire commence.</p>
+
+    </section>
+
+    <!-- DÉCOMPTE FINAL -->
+    <section id="finale" class="ecran">
+
+      <p class="nom-geant" data-nom></p>
+
+      <p class="finale-intro">Le moment tant attendu approche...</p>
+
+      <div id="chiffre" aria-live="assertive">10</div>
+
+      <p class="finale-bas">Prépare-toi à accueillir 2027 !</p>
+
+    </section>
+
+    <!-- CÉLÉBRATION -->
+    <section id="fete" class="ecran">
+
+      <div class="badge-fete">🎉 NOUVELLE ANNÉE · NOUVEAUX DÉPARTS 🎉</div>
+
+      <p class="titre-fete">
+        Bonne année <span class="annee">2027</span>
+      </p>
+
+      <p class="nom-geant" data-nom></p>
+
+      <p class="defile" id="defile" aria-live="polite"></p>
+
+      <p class="voeu" id="voeuAffiche"></p>
+
+      <button type="button" class="principal grand" data-action="ami">
+        💌 Souhaiter à mon meilleur ami
+      </button>
+
+      <div class="actions">
+
+        <button type="button" data-action="propheties">🔮 Prophéties 2027</button>
+        <button type="button" data-action="carte">💝 Ma carte de vœux</button>
+        <button type="button" data-action="encore">🎆 Encore !</button>
+        <button type="button" data-action="partager">📤 Partager</button>
+        <button type="button" data-action="retour" id="retour">⏱ Retour au compteur</button>
+
+      </div>
+
+      <p class="signature">Que cette année soit exceptionnelle !</p>
+
+    </section>
+
+  </main>
+
+  <!-- PANNEAU INTERACTIF -->
+  <div id="panneau" class="panneau" hidden>
+
+    <div class="carte" role="dialog" aria-modal="true" aria-label="Options de partage">
+
+      <button
+        type="button"
+        class="fermer"
+        data-action="fermer"
+        aria-label="Fermer"
+      >✕</button>
+
+      <form id="formAmi" hidden>
+
+        <h3>💌 Vœux à ton meilleur ami</h3>
+
+        <label for="nomAmi">Nom de ton meilleur ami ou de ta meilleure amie</label>
+        <input id="nomAmi" type="text" maxlength="20" placeholder="Ex. : Claude" required>
+
+        <label for="monNom">Ton nom</label>
+        <input id="monNom" type="text" maxlength="20" placeholder="Ex. : Cost" required>
+
+        <button type="submit" class="principal">
+          Créer mon message →
+        </button>
+
+      </form>
+
+      <div id="resultatAmi" hidden>
+
+        <p class="nom-geant" id="titreAmi"></p>
+
+        <textarea
+          id="texteAmi"
+          rows="10"
+          aria-label="Message à envoyer"
+        ></textarea>
+
+        <p class="alerte" id="alerteLien" hidden>
+          Le lien sera ajouté quand le site sera en ligne.
+        </p>
+
+        <div class="actions">
+          <button type="button" class="principal" data-action="whatsapp">WhatsApp</button>
+          <button type="button" data-action="envoyer">Partager</button>
+          <button type="button" data-action="copier">Copier</button>
+          <button type="button" data-action="autre">Autre message</button>
+        </div>
+
+      </div>
+
+      <div id="apercu" hidden>
+
+        <img id="image" alt="Aperçu de ta carte de vœux 2027">
+
+        <p class="alerte" id="aideImage"></p>
+
+        <div class="actions">
+          <button type="button" class="principal" data-action="telecharger" id="btnTelecharger">Télécharger</button>
+          <button type="button" data-action="partagerImage" id="btnPartagerImage">Partager l'image</button>
+          <button type="button" data-action="retirer" id="btnRetirer">Nouvelles prophéties</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/voeux.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/cartes.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
